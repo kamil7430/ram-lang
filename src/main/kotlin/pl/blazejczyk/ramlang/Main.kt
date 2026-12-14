@@ -21,8 +21,12 @@ fun main(args: Array<String>) {
     val code = inputFile.readText()
 
     val scanner = Scanner(code)
-    scanner.scan()
-    println(scanner.tokens)
+    val tokens = scanner.scan()
+
+
+
+//    val interpreter = Interpreter(tokens)
+//    interpreter.interpret()
 }
 
 fun usage(message: String) {

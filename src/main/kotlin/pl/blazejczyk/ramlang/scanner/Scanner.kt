@@ -11,7 +11,7 @@ class Scanner(
 
     private var literalLength = 0
 
-    fun scan() {
+    fun scan(): List<Token> {
         while (index < code.length) {
             val char = advance()
 
@@ -50,6 +50,8 @@ class Scanner(
         }
 
         tokens.add(Token(TokenType.EndOfFile, line))
+
+        return tokens
     }
 
     private fun advance(): Char = code[index++]
