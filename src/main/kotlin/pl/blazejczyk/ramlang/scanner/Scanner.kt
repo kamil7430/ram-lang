@@ -6,7 +6,7 @@ class Scanner(
     private val tokens: MutableList<Token> = mutableListOf()
 
     private var index = 0
-    private var line = 0
+    private var line = 1
     private var commentMode = false
 
     private var literalLength = 0

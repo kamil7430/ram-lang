@@ -48,6 +48,7 @@ class Parser(private val tokens: List<Token>) {
         var label: AstNode.LiteralNode? = null
         if (token.tokenType is TokenType.Literal) {
             label = AstNode.LiteralNode(token.tokenType.value)
+            advance()
         }
         val node = concreteFunction(label)
         match(TokenType.EndOfLine)
