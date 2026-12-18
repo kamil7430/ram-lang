@@ -1,5 +1,6 @@
 package pl.blazejczyk.ramlang
 
+import pl.blazejczyk.ramlang.interpreter.Interpreter
 import pl.blazejczyk.ramlang.parser.Parser
 import pl.blazejczyk.ramlang.scanner.Scanner
 import java.io.File
@@ -25,10 +26,15 @@ fun main(args: Array<String>) {
     val tokens = scanner.scan()
 
     val parser = Parser(tokens)
-    val symbols = parser.parse()
+    val nodes = parser.parse()
 
-//    val interpreter = Interpreter(tokens)
-//    interpreter.interpret()
+    val interpreter = Interpreter(nodes)
+    val registers = interpreter.interpret()
+
+    println("\nResults:")
+    for (register in registers) {
+        println(register)
+    }
 }
 
 fun usage(message: String) {

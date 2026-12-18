@@ -3,7 +3,7 @@ package pl.blazejczyk.ramlang.scanner
 class Scanner(
     private val code: String,
 ) {
-    val tokens: MutableList<Token> = mutableListOf()
+    private val tokens: MutableList<Token> = mutableListOf()
 
     private var index = 0
     private var line = 0

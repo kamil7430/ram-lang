@@ -22,7 +22,7 @@ import pl.blazejczyk.ramlang.scanner.TokenType
 * */
 
 class Parser(private val tokens: List<Token>) {
-    val nodes: MutableList<AstNode> = mutableListOf()
+    private val nodes: MutableList<AstNode> = mutableListOf()
 
     private var index = 0
 

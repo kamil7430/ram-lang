@@ -46,7 +46,7 @@ Example:
 ```
 # R = "10"
 del R
-# R = "1"
+# R = "0"
 del R
 # R = ""
 del R
