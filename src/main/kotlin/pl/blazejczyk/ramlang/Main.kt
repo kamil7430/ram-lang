@@ -1,5 +1,6 @@
 package pl.blazejczyk.ramlang
 
+import pl.blazejczyk.ramlang.parser.Parser
 import pl.blazejczyk.ramlang.scanner.Scanner
 import java.io.File
 import kotlin.system.exitProcess
@@ -23,7 +24,8 @@ fun main(args: Array<String>) {
     val scanner = Scanner(code)
     val tokens = scanner.scan()
 
-
+    val parser = Parser(tokens)
+    val symbols = parser.parse()
 
 //    val interpreter = Interpreter(tokens)
 //    interpreter.interpret()

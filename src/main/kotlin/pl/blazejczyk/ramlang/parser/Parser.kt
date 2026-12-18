@@ -5,7 +5,7 @@ import pl.blazejczyk.ramlang.scanner.TokenType
 
 /* ## Grammar: ##
 * program              -> instruction* endOfFile
-* instruction          -> label? concrete_instruction endOfLine
+* instruction          -> endOfLine | label? concrete_instruction endOfLine
 *
 * concrete_instruction -> add_instruction | del_instruction | jmp_instruction | continue_instruction
 * add_instruction      -> 'add' symbol register
@@ -33,6 +33,9 @@ class Parser(private val tokens: List<Token>) {
     private fun program(): List<AstNode> {
         nodes.clear()
         while (peek().tokenType != TokenType.EndOfFile) {
+            while (peek().tokenType is TokenType.EndOfLine) {
+                advance()
+            }
             nodes.add(instruction())
         }
         match(TokenType.EndOfFile)
@@ -57,7 +60,7 @@ class Parser(private val tokens: List<Token>) {
             TokenType.DelKeyword -> delInstruction(label)
             TokenType.JmpKeyword -> jmpInstruction(label)
             TokenType.ContinueKeyword -> continueInstruction(label)
-            else -> throw CodeParsingException("Unexpected token type: ${token.tokenType}, expected keyword on ${token.line}.")
+            else -> throw CodeParsingException("Unexpected token type: ${token.tokenType}, expected keyword on line ${token.line}.")
         }
     }
 
