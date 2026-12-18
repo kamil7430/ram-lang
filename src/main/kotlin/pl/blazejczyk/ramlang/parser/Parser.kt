@@ -33,10 +33,11 @@ class Parser(private val tokens: List<Token>) {
     private fun program(): List<AstNode> {
         nodes.clear()
         while (peek().tokenType != TokenType.EndOfFile) {
-            while (peek().tokenType is TokenType.EndOfLine) {
+            if (peek().tokenType is TokenType.EndOfLine) {
                 advance()
+            } else {
+                nodes.add(instruction())
             }
-            nodes.add(instruction())
         }
         match(TokenType.EndOfFile)
         return nodes
