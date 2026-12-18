@@ -1,36 +1,38 @@
 package pl.blazejczyk.ramlang.parser
 
-import pl.blazejczyk.ramlang.scanner.Token
-
 sealed interface AstNode {
+    data class SymbolNode(
+        val symbol: Char,
+    ) : AstNode
+
+    data class LiteralNode(
+        val value: String,
+    ) : AstNode
+
     data class AddNode(
-        val labelToken: Token?,
-        val addToken: Token,
-        val symbolToken: Token,
-        val registerToken: Token,
+        val label: LiteralNode?,
+        val symbol: SymbolNode,
+        val register: LiteralNode,
     ) : AstNode
 
     data class DelNode(
-        val labelToken: Token?,
-        val delToken: Token,
-        val registerToken: Token,
+        val label: LiteralNode?,
+        val register: LiteralNode,
     ) : AstNode
 
     data class ConditionalJmpNode(
-        val labelToken: Token?,
-        val jmpToken: Token,
-        val symbolToken: Token,
-        val registerToken: Token,
-        val destinationLabelToken: Token,
+        val label: LiteralNode?,
+        val symbol: SymbolNode,
+        val register: LiteralNode,
+        val destinationLabel: LiteralNode,
     ) : AstNode
 
     data class UnconditionalJmpNode(
-        val labelToken: Token?,
-        val jmpToken: Token,
-        val destinationLabelToken: Token,
+        val label: LiteralNode?,
+        val destinationLabel: LiteralNode,
     ) : AstNode
 
     data class ContinueNode(
-        val labelToken: Token?,
+        val label: LiteralNode?,
     ) : AstNode
 }
