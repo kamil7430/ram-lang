@@ -12,8 +12,13 @@ class Scanner(
     private var literalLength = 0
 
     fun scan(): List<Token> {
-        while (index < code.length) {
-            val char = advance()
+        while (index <= code.length) {
+            val char = if (index < code.length) {
+                advance()
+            } else {
+                index++
+                '\n'
+            }
 
             when (char) {
                 '#' -> {
